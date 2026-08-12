@@ -13,3 +13,168 @@
 /* Social icons and improved photo rendering */
 .social-links{display:flex;align-items:center;gap:12px}.header-social{margin-left:6px}.social-links a{width:42px;height:42px;display:grid;place-items:center;border-radius:999px;background:#fff;border:1px solid rgba(15,23,42,.1);box-shadow:0 8px 24px rgba(15,23,42,.08);transition:transform .2s ease, box-shadow .2s ease}.social-links a:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(15,23,42,.16)}.social-links img{width:24px;height:24px}.social-btn img{width:24px;height:24px;display:inline-block;flex:0 0 auto}.footer-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}.footer-social{display:inline-flex!important;align-items:center;gap:8px}.footer-social img{width:22px;height:22px}.service-card img,.gallery-grid img,.hero-photo-card img{image-rendering:auto;filter:saturate(1.04) contrast(1.03);transform:translateZ(0)}
 @media (max-width:1000px){.header-social{display:none}.footer-links{justify-content:center}}
+
+
+
+
+/* Branded hero integration — balanced desktop hero */
+.hero {
+  min-height: auto;
+  padding: 72px 24px 72px;
+}
+
+.hero .split-hero {
+  grid-template-columns: minmax(0, .82fr) minmax(560px, 1.18fr);
+  max-width: 1540px;
+  gap: clamp(32px, 3.2vw, 56px);
+  align-items: start;
+}
+
+.split-hero .hero-copy {
+  max-width: 690px;
+  padding-top: 2px;
+}
+
+.split-hero .hero-copy h1 {
+  font-size: clamp(48px, 5.2vw, 78px);
+  line-height: .94;
+  margin-bottom: 26px;
+}
+
+.split-hero .hero-lead {
+  font-size: clamp(18px, 1.35vw, 23px);
+  line-height: 1.42;
+  max-width: 660px;
+  margin-bottom: 32px;
+}
+
+.split-hero .hero-actions {
+  gap: 14px;
+}
+
+.hero-brand-card {
+  position: relative;
+  align-self: start;
+  justify-self: end;
+  width: 100%;
+  max-width: 760px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #fff;
+  border: 1px solid rgba(134, 189, 255, .30);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .40);
+}
+
+.hero-brand-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+}
+
+.hero-brand-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+  filter: saturate(1.02) contrast(1.015);
+}
+
+@media (max-width: 1180px) {
+  .hero {
+    padding: 68px 24px 64px;
+  }
+
+  .hero .split-hero {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .split-hero .hero-copy {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .split-hero .hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .split-hero .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-brand-card {
+    max-width: 760px;
+    justify-self: center;
+    margin: 4px auto 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 54px 16px 48px;
+  }
+
+  .split-hero .hero-copy h1 {
+    font-size: clamp(42px, 13vw, 60px);
+  }
+
+  .split-hero .hero-lead {
+    font-size: 18px;
+  }
+
+  .hero-brand-card {
+    border-radius: 20px;
+  }
+}
+
+/* Final brand artwork fit — preserve the full logo and never crop the right edge */
+.hero-brand-card {
+  overflow: hidden;
+}
+
+.hero-brand-card img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+
+/* Header logo integration */
+.brand-logo-link {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.site-logo {
+  display: block;
+  width: clamp(220px, 18vw, 285px);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+@media (max-width: 1000px) {
+  .site-logo {
+    width: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-logo {
+    width: 190px;
+  }
+}
