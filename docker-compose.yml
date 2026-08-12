@@ -5,3 +5,20 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8082:80"
+    depends_on:
+      contact-api:
+        condition: service_healthy
+
+
+  contact-api:
+    build: ./contact-api
+    container_name: gullison-contact-api
+    restart: unless-stopped
+    expose:
+      - "3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      RESEND_API_KEY: ${RESEND_API_KEY:?RESEND_API_KEY is required}
+      CONTACT_TO: ${CONTACT_TO:-dennygul@gmail.com}
+      CONTACT_FROM: ${CONTACT_FROM:-Gullison Renovations <quotes@gullisonrenos.ca>}
