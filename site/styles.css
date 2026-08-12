@@ -364,3 +364,49 @@
 .kitchen-ba-label.after{background:#2563eb}
 .kitchen-before-after-preview figcaption{pointer-events:none}
 @media (max-width:640px){.kitchen-ba-label{top:10px;left:10px;font-size:11px;padding:6px 9px}}
+
+/* Footer structure and Atlantic Bridge Labs credit */
+.footer {
+  display: block;
+  padding: 44px clamp(20px,5vw,80px) 26px;
+  background: #030914;
+  color: #fff;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.powered-by {
+  width: 100%;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+  font-size: .8rem;
+  color: rgba(255,255,255,.58);
+}
+
+.powered-by a {
+  color: rgba(255,255,255,.82);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.powered-by a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width:1000px) {
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+}
