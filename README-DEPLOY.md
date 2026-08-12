@@ -1,13 +1,32 @@
 # Gullison Renovations — Oracle deployment
 
-Primary domain: `gullisonrenos.ca`
-Redirect: `www.gullisonrenos.ca` -> `https://gullisonrenos.ca`
-Local origin: `http://127.0.0.1:8082`
+Primary domain: `https://gullisonrenos.ca`
+Redirect: `https://www.gullisonrenos.ca` -> `https://gullisonrenos.ca`
+Local website origin: `http://127.0.0.1:8082`
 
-## Start
+## Runtime
+
+Docker Compose runs two services:
+
+- `gullison-renos` — Nginx static website, bound to `127.0.0.1:8082`
+- `contact-api` — private Node.js contact service on the Compose network
+
+The contact API sends quote-request email through Resend. The real `.env` belongs only on Oracle and must never be committed.
+
+Required Oracle `.env` values:
+
+```text
+RESEND_API_KEY=<secret Resend sending key>
+CONTACT_TO=dennygul@gmail.com
+CONTACT_FROM=Gullison Renovations <quotes@gullisonrenos.ca>
+```
+
+## Deploy
 
 ```bash
-docker compose up -d --build
+cd /opt/gullison-renos
+/usr/bin/git pull origin main
+docker compose up -d --build --force-recreate
 ```
 
 ## Verify on Oracle
@@ -15,17 +34,22 @@ docker compose up -d --build
 ```bash
 curl -I http://127.0.0.1:8082
 curl http://127.0.0.1:8082/healthz
+docker compose ps
+```
+
+## Verify public routes
+
+```bash
+curl -I https://gullisonrenos.ca
+curl -I https://www.gullisonrenos.ca
+curl -I https://gullisonrenos.ca/services/decks.html
+curl -I https://gullisonrenos.ca/sitemap.xml
 ```
 
 ## Cloudflare Tunnel
 
-Route both hostnames to the same local service:
+A dedicated `gullison-renos` Cloudflare tunnel routes both hostnames to `http://localhost:8082`. The separate `cloudflared-gullison.service` should remain enabled on Oracle. Nginx redirects `www` to the apex domain.
 
-- `gullisonrenos.ca` -> `http://localhost:8082`
-- `www.gullisonrenos.ca` -> `http://localhost:8082`
+## Contact form
 
-Nginx redirects requests arriving on `www.gullisonrenos.ca` to the apex domain.
-
-## Important
-
-The current website quote form uses `action="#"`. It is not connected to an email/form backend yet. Hosting the site does not make that form deliver messages.
+Browser JavaScript submits JSON to `/api/contact`. The API also accepts standard URL-encoded form posts as a no-JavaScript fallback and redirects successful fallback submissions to `/thanks.html`.

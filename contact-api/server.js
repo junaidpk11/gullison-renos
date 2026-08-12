@@ -67,7 +67,7 @@ setInterval(() => {
   }
 }, WINDOW_MS).unref();
 
-async function readJson(req) {
+async function readRawBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -80,16 +80,38 @@ async function readJson(req) {
       }
       chunks.push(chunk);
     });
-    req.on('end', () => {
-      try {
-        const raw = Buffer.concat(chunks).toString('utf8');
-        resolve(raw ? JSON.parse(raw) : {});
-      } catch {
-        reject(Object.assign(new Error('Invalid JSON'), { status: 400 }));
-      }
-    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     req.on('error', reject);
   });
+}
+
+async function readBody(req) {
+  const raw = await readRawBody(req);
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+
+  if (contentType.includes('application/json')) {
+    try {
+      return { body: raw ? JSON.parse(raw) : {}, formPost: false };
+    } catch {
+      throw Object.assign(new Error('Invalid JSON'), { status: 400 });
+    }
+  }
+
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    const params = new URLSearchParams(raw);
+    return { body: Object.fromEntries(params.entries()), formPost: true };
+  }
+
+  throw Object.assign(new Error('Unsupported content type'), { status: 415 });
+}
+
+function redirect(res, location) {
+  res.writeHead(303, {
+    Location: location,
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end();
 }
 
 async function sendLeadEmail(lead) {
@@ -175,11 +197,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    const body = await readJson(req);
+    const { body, formPost } = await readBody(req);
 
     // Honeypot: act successful so bots get no useful feedback.
     if (normalize(body.website_url || '', 200)) {
       console.warn('[contact-api] honeypot submission ignored', { ip });
+      if (formPost) return redirect(res, '/thanks.html');
       return json(res, 200, { ok: true });
     }
 
@@ -205,6 +228,7 @@ const server = http.createServer(async (req, res) => {
       hasEmail: Boolean(lead.email),
       service: lead.service || null,
     });
+    if (formPost) return redirect(res, '/thanks.html');
     return json(res, 200, { ok: true, message: 'Thanks — Dennis will follow up about your project.' });
   } catch (error) {
     const status = Number(error.status) || 500;

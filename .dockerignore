@@ -1,4 +1,10 @@
 .git
 .DS_Store
+**/.DS_Store
 *.zip
+.env
+.env.*
+contact-api
+docs
+scripts
 README-DEPLOY.md
