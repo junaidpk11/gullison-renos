@@ -410,3 +410,24 @@
     justify-content: center;
   }
 }
+
+/* Clear service detail links */
+.service-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 950;
+}
+.service-detail-link::after {
+  content: "→";
+  color: #2563eb;
+  transition: transform .18s ease;
+}
+.service-detail-link:hover {
+  color: #1e40af;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-detail-link:hover::after { transform: translateX(3px); }
