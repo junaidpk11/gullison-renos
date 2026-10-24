@@ -45,6 +45,11 @@ if (quoteForm) {
       if (!response.ok) throw new Error(result.error || 'Unable to send your request.');
 
       quoteForm.reset();
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18509726978/XYK4CLyb7Z0dEIKKkPpE',
+        });
+      }
       if (statusEl) {
         statusEl.textContent = result.message || 'Thanks — Dennis will follow up about your project.';
         statusEl.className = 'form-status form-status-success full';
