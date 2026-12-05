@@ -141,7 +141,7 @@
   flex: 0 0 clamp(340px, 26vw, 500px);
   width: clamp(340px, 26vw, 500px);
   height: 78px;
-  background: url("assets/branding/gullison-header-logo-v2.png") center / 100% 112% no-repeat;
+  background: url("assets/branding/gullison-header-logo-v2.png") center / 100% auto no-repeat;
 }
 
 .brand-logo-link .site-logo,
