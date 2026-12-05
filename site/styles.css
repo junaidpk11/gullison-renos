@@ -138,8 +138,8 @@
 
 /* High-resolution horizontal header logo — replaces the cropped portrait source visually */
 .brand-logo-link {
-  flex: 0 0 clamp(320px, 24vw, 480px);
-  width: clamp(320px, 24vw, 480px);
+  flex: 0 0 clamp(340px, 26vw, 500px);
+  width: clamp(340px, 26vw, 500px);
   height: 78px;
   background: url("assets/branding/gullison-header-logo-v2.png") center / 100% auto no-repeat;
 }
@@ -151,24 +151,24 @@
 
 @media (max-width: 1500px) {
   .brand-logo-link {
-    flex-basis: 300px;
-    width: 300px;
+    flex-basis: 320px;
+    width: 320px;
     height: 72px;
   }
 }
 
 @media (max-width: 1180px) {
   .brand-logo-link {
-    flex-basis: 285px;
-    width: 285px;
+    flex-basis: 305px;
+    width: 305px;
     height: 64px;
   }
 }
 
 @media (max-width: 640px) {
   .brand-logo-link {
-    flex-basis: 220px;
-    width: 220px;
+    flex-basis: 235px;
+    width: 235px;
     height: 54px;
   }
 }
