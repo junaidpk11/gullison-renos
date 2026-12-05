@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const PORT = Number(process.env.PORT || 3001);
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const CONTACT_TO = process.env.CONTACT_TO || 'dennygul@gmail.com';
-const CONTACT_FROM = process.env.CONTACT_FROM || 'Gullison Renovations <quotes@gullisonrenos.ca>';
+const CONTACT_FROM = process.env.CONTACT_FROM || 'Gullison Construction & Renovations <quotes@gullisonrenos.ca>';
 const MAX_BODY_BYTES = 32 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -141,7 +141,7 @@ async function sendLeadEmail(lead) {
     <div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden">
       <div style="background:#071426;color:#fff;padding:22px 26px">
         <h1 style="margin:0;font-size:22px">New website quote request</h1>
-        <p style="margin:8px 0 0;color:#cbd5e1">Gullison Flooring & Renovations</p>
+        <p style="margin:8px 0 0;color:#cbd5e1">Gullison Construction & Renovations</p>
       </div>
       <table style="width:100%;border-collapse:collapse">${tableRows}</table>
       <div style="padding:18px 26px;color:#64748b;font-size:13px">Submitted from gullisonrenos.ca</div>

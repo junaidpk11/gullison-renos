@@ -136,6 +136,43 @@
   }
 }
 
+/* High-resolution horizontal header logo — replaces the cropped portrait source visually */
+.brand-logo-link {
+  flex: 0 0 clamp(320px, 24vw, 480px);
+  width: clamp(320px, 24vw, 480px);
+  height: 78px;
+  background: url("assets/branding/gullison-header-logo-v2.png") center / 100% auto no-repeat;
+}
+
+.brand-logo-link .site-logo,
+.brand-logo-link .site-logo-crop {
+  display: none;
+}
+
+@media (max-width: 1500px) {
+  .brand-logo-link {
+    flex-basis: 300px;
+    width: 300px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .brand-logo-link {
+    flex-basis: 285px;
+    width: 285px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-logo-link {
+    flex-basis: 220px;
+    width: 220px;
+    height: 54px;
+  }
+}
+
 /* Final brand artwork fit — preserve the full logo and never crop the right edge */
 .hero-brand-card {
   overflow: hidden;
@@ -328,6 +365,25 @@
   color: #fff;
 }
 
+/* Curated Facebook customer reviews */
+.reviews-section{background:linear-gradient(180deg,#f8faff 0%,#eef4ff 100%)}
+.reviews-section .section-heading{margin-bottom:42px}
+.reviews-summary{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 18px;border:1px solid #cbd9ef;border-radius:999px;background:#fff;color:#344054;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.reviews-summary strong{color:#111827}
+.reviews-summary>span:last-child{color:#667085;font-weight:750}
+.review-stars{color:#f4b400;letter-spacing:.08em;font-size:20px;white-space:nowrap}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1280px;margin:0 auto}
+.review-card{display:flex;flex-direction:column;min-height:360px;padding:32px;border:1px solid #dce5f2;border-radius:24px;background:#fff;box-shadow:0 18px 50px rgba(18,42,83,.09)}
+.review-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.facebook-review-badge{padding:7px 11px;border-radius:999px;background:#e8f0fe;color:#1d4ed8;font-size:13px;font-weight:900}
+.review-card blockquote{margin:0;color:#273244;font-size:19px;line-height:1.58;font-weight:700}
+.review-card footer{margin-top:auto;padding-top:28px;border-top:1px solid #e7ecf3}
+.review-card footer strong{display:block;font-size:19px;color:#111827}
+.review-card footer span{display:block;margin-top:6px;color:#667085;font-size:14px;line-height:1.4;font-weight:700}
+.reviews-action{text-align:center;margin-top:38px}
+@media(max-width:1000px){.reviews-grid{grid-template-columns:1fr}.review-card{min-height:0}}
+@media(max-width:640px){.reviews-summary{border-radius:20px}.review-card{padding:26px 22px}.review-card blockquote{font-size:18px}}
+
 
 /* Review hardening */
 .trust-message .trust-kicker{margin:0 0 14px;color:#93c5fd;font-size:14px;font-style:normal;font-weight:950;letter-spacing:.14em;text-transform:uppercase}.trust-message h2{max-width:900px;margin:0 auto 18px;font-size:clamp(34px,4.5vw,58px);line-height:1.08;letter-spacing:-.045em}.trust-message span{display:block}.seo-local-authority strong{color:#0f172a}
@@ -431,3 +487,108 @@
   text-underline-offset: 4px;
 }
 .service-detail-link:hover::after { transform: translateX(3px); }
+
+/* 2026 rebrand: supplied logo and expanded project gallery */
+.site-logo-crop {
+  display: block;
+  width: clamp(230px, 20vw, 310px);
+  height: 74px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.site-logo-crop .site-logo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1.06);
+}
+
+.brand-logo-link > .site-logo {
+  width: clamp(230px, 20vw, 310px);
+  height: 74px;
+  max-width: none;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.hero-brand-card {
+  max-width: 510px;
+  justify-self: center;
+  background: #2f3032;
+}
+
+.hero-brand-card img {
+  width: 100%;
+  max-height: 600px !important;
+  object-fit: contain !important;
+  background: #2f3032;
+}
+
+/* Hero project showcase — the logo remains prominent in the header */
+.hero-project-card {
+  max-width: 760px;
+  justify-self: end;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}
+
+.hero-project-card img {
+  width: 100%;
+  height: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff;
+}
+
+.category-grid {
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+}
+
+.category-grid figure {
+  min-height: 330px;
+}
+
+@media (max-width: 1000px) {
+  .site-logo-crop {
+    width: 230px;
+    height: 64px;
+  }
+
+  .brand-logo-link > .site-logo {
+    width: 230px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-logo-crop {
+    width: 185px;
+    height: 56px;
+  }
+
+
+  .brand-logo-link > .site-logo {
+    width: 185px;
+    height: 56px;
+  }
+
+  .hero-brand-card {
+    max-width: 360px;
+  }
+
+  .hero-project-card {
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}

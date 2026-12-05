@@ -12,7 +12,7 @@ Updated website package for Gullison Flooring & Renovations.
 ## Contact details used
 - Dennis Gullison
 - Phone: (506) 260-0068
-- Facebook: https://www.facebook.com/gullisonflooring/
+- Facebook: https://www.facebook.com/GullisonConstructionandRenovations/
 - Instagram: https://www.instagram.com/dennygul
 
 ## Preview locally

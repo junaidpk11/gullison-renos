@@ -21,4 +21,4 @@ services:
       PORT: 3001
       RESEND_API_KEY: ${RESEND_API_KEY:?RESEND_API_KEY is required}
       CONTACT_TO: ${CONTACT_TO:-dennygul@gmail.com}
-      CONTACT_FROM: ${CONTACT_FROM:-Gullison Renovations <quotes@gullisonrenos.ca>}
+      CONTACT_FROM: ${CONTACT_FROM:-Gullison Construction & Renovations <quotes@gullisonrenos.ca>}

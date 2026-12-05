@@ -1,4 +1,4 @@
-# Gullison Renovations — Oracle deployment
+# Gullison Construction & Renovations — Oracle deployment
 
 Primary domain: `https://gullisonrenos.ca`
 Redirect: `https://www.gullisonrenos.ca` -> `https://gullisonrenos.ca`
@@ -18,7 +18,7 @@ Required Oracle `.env` values:
 ```text
 RESEND_API_KEY=<secret Resend sending key>
 CONTACT_TO=dennygul@gmail.com
-CONTACT_FROM=Gullison Renovations <quotes@gullisonrenos.ca>
+CONTACT_FROM=Gullison Construction & Renovations <quotes@gullisonrenos.ca>
 ```
 
 ## Deploy
